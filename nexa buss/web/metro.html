@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexaBus — Namma Metro & Bus Integration</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <nav id="navbar" class="navbar"></nav>
+
+  <main class="container">
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+        <div>
+          <h1>Namma Metro & Bus Integration</h1>
+          <p class="muted">Metro lines, interchange stations, Bus + Metro combined journey planning, and Demo Metro QR tickets.</p>
+        </div>
+        <span class="badge badge-demo">Simulated Metro Service</span>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <!-- Metro Lines & Interchange Stations -->
+      <section class="card">
+        <h2>Metro Lines & Interchange Stations</h2>
+        <div id="metroLinesList" style="margin-top:12px;"></div>
+      </section>
+
+      <!-- Demo Metro QR Ticket Generator -->
+      <section class="card">
+        <h2>Demo Metro QR Ticket</h2>
+        <p class="muted" style="margin:6px 0 12px;">
+          Simulated Metro QR ticket for testing — not valid for actual BMRCL gate entry.
+        </p>
+        <form id="metroTicketForm">
+          <div class="form-group">
+            <label>Metro Line</label>
+            <select id="metroLineSelect"></select>
+          </div>
+          <div class="form-group">
+            <label>From Station</label>
+            <select id="metroFromSelect"></select>
+          </div>
+          <div class="form-group">
+            <label>To Station</label>
+            <select id="metroToSelect"></select>
+          </div>
+          <div class="form-group">
+            <label>Passengers</label>
+            <input id="metroPassCount" type="number" min="1" max="6" value="1" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Generate Demo Metro QR Ticket</button>
+        </form>
+        <div id="metroTicketOutput" style="margin-top:14px;"></div>
+      </section>
+    </div>
+
+    <!-- Combined Bus + Metro Planner -->
+    <section class="card">
+      <h2>Combined Bus + Metro Journey Planner</h2>
+      <form id="busMetroForm" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;">
+        <input id="bmFrom" value="Hebbal" placeholder="From Bus Stop" style="flex:1;min-width:180px;" required />
+        <input id="bmTo" value="Whitefield TTMC" placeholder="To Metro / Bus Station" style="flex:1;min-width:180px;" required />
+        <button type="submit" class="btn btn-primary">Plan Bus + Metro</button>
+      </form>
+      <div id="bmResults" style="margin-top:12px;"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/js/metro.js"></script>
+</body>
+</html>

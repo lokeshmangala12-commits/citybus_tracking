@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexaBus — Bus Stop Information</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <nav id="navbar" class="navbar"></nav>
+
+  <main class="container">
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+        <div>
+          <h1>Bus Stop Information</h1>
+          <p class="muted">Search Bengaluru stops for available routes, upcoming buses, ETA, nearby facilities, and walking distance.</p>
+        </div>
+        <button id="locateBtn" class="btn btn-secondary" type="button">📍 Use My Location</button>
+      </div>
+      <div class="form-group" style="margin-top:14px;">
+        <input id="stopSearchInput" type="text" placeholder="Search stop name (e.g. Hebbal, Majestic, Marathahalli, Silk Board)" />
+      </div>
+      <div id="stopResults" class="grid-3"></div>
+    </div>
+
+    <div id="stopDetailCard" class="card" style="display:none;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+        <div>
+          <h2 id="detailStopName">--</h2>
+          <p class="muted">Stop ID: <strong id="detailStopCode">--</strong> &bull; Distance from you: <strong id="detailDistance">--</strong></p>
+        </div>
+        <span id="detailHubBadge" class="badge badge-info">Bus Stop</span>
+      </div>
+
+      <div class="grid-2" style="margin-top:16px;">
+        <div>
+          <h3>Available Bus Routes</h3>
+          <div id="detailRoutes" style="margin-top:8px;"></div>
+          <h3 style="margin-top:16px;">Nearby Facilities</h3>
+          <div id="detailFacilities" style="margin-top:8px;"></div>
+        </div>
+        <div>
+          <h3>Upcoming Buses & ETA</h3>
+          <div id="detailArrivals" style="margin-top:8px;"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/js/stops.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexaBus — Digital Wallet & Sandbox Payments</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <nav id="navbar" class="navbar"></nav>
+
+  <main class="container">
+    <div class="grid-2">
+      <!-- Wallet Balance & Add Money -->
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h1>Digital Wallet</h1>
+          <span class="badge badge-demo">Payment Gateway Sandbox</span>
+        </div>
+        <div class="card" style="margin:12px 0;background:var(--surface-alt);">
+          <div class="muted">Available Sandbox Balance</div>
+          <div id="walletBalance" style="font-size:2rem;font-weight:800;color:var(--cyan-dark);">₹--</div>
+          <div id="sandboxNotice" class="muted" style="font-size:0.8rem;"></div>
+        </div>
+
+        <h3>Add Money (Sandbox UPI / Card)</h3>
+        <form id="addMoneyForm" style="margin-top:10px;">
+          <div class="form-group">
+            <label>Amount (INR)</label>
+            <input id="topupAmount" type="number" min="10" max="10000" value="200" required />
+          </div>
+          <div class="form-group">
+            <label>Payment Method</label>
+            <select id="topupMethod">
+              <option value="SANDBOX_UPI">Sandbox UPI</option>
+              <option value="SANDBOX_CARD">Sandbox Debit / Credit Card</option>
+              <option value="SANDBOX_NETBANKING">Sandbox NetBanking</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>UPI ID (for Sandbox UPI)</label>
+            <input id="topupUpi" type="text" value="commuter@upi" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Add Money to Wallet (Sandbox)</button>
+        </form>
+      </section>
+
+      <!-- Latest Digital Receipt -->
+      <section class="card">
+        <h2>Digital Receipt</h2>
+        <div id="receiptBox" style="margin-top:12px;">
+          <p class="muted">Complete a top-up or payment to view your digital receipt and Transaction ID.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>Payment & Ticket Purchase History</h2>
+      <div id="walletHistoryTable" style="margin-top:10px;overflow-x:auto;"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/js/wallet.js"></script>
+</body>
+</html>

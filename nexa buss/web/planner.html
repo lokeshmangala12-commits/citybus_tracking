@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexaBus — Smart Journey Planner & Route Directory</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <nav id="navbar" class="navbar"></nav>
+
+  <main class="container">
+    <div class="grid-2">
+      <!-- Smart Journey Planner -->
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h1>Smart Journey Planner</h1>
+          <span class="badge badge-info">Bus + Metro</span>
+        </div>
+        <p class="muted" style="margin:6px 0 14px;">
+          Compare direct buses, connecting routes, and Bus + Metro options with walking distance and stop counts.
+        </p>
+
+        <form id="plannerForm">
+          <div class="form-group">
+            <label>Starting Location</label>
+            <input id="fromInput" list="stopSuggestions" value="Hebbal" placeholder="Enter starting stop..." required />
+          </div>
+          <div style="text-align:center;margin:-6px 0 10px;">
+            <button id="reverseBtn" class="btn btn-secondary" type="button" style="padding:4px 12px;font-size:0.82rem;">⇅ Reverse Source & Destination</button>
+          </div>
+          <div class="form-group">
+            <label>Destination</label>
+            <input id="toInput" list="stopSuggestions" value="Whitefield" placeholder="Enter destination stop..." required />
+          </div>
+          <datalist id="stopSuggestions"></datalist>
+
+          <div style="display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap;">
+            <label style="margin:0;font-size:0.85rem;">Sort by:</label>
+            <select id="sortSelect" style="width:auto;">
+              <option value="fastest">Fastest Route</option>
+              <option value="shortest">Shortest Distance</option>
+            </select>
+            <label style="display:flex;align-items:center;gap:6px;margin:0;font-size:0.85rem;">
+              <input id="includeMetroChk" type="checkbox" checked style="width:auto;" />
+              Include Metro Combinations
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;">Find Travel Options</button>
+        </form>
+      </section>
+
+      <!-- Journey Results -->
+      <section class="card">
+        <h2>Available Travel Options</h2>
+        <div id="plannerResults" style="margin-top:12px;">
+          <p class="muted">Enter starting location and destination, then click Find Travel Options.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bus Routes & Timetables Directory -->
+    <section class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+        <div>
+          <h2>Bus Routes & Timetables Directory</h2>
+          <p class="muted">Search by route number or destination, view sequence of stops, first/last bus, frequency, and save favourites.</p>
+        </div>
+        <input id="routeFilterInput" type="text" placeholder="Search route (e.g. 500-D, Whitefield, Majestic)..." style="max-width:320px;" />
+      </div>
+      <div id="routeDirectoryGrid" class="grid-3" style="margin-top:14px;"></div>
+    </section>
+
+    <!-- Selected Route Timetable & Stops Modal Card -->
+    <section id="timetableCard" class="card" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 id="ttRouteTitle">Route Timetable</h2>
+        <button id="closeTimetableBtn" class="btn btn-secondary" type="button">Close</button>
+      </div>
+      <p id="ttSummary" class="muted" style="margin:6px 0 12px;"></p>
+      <div class="grid-2">
+        <div>
+          <h3>Stops in Sequence</h3>
+          <div id="ttStopsList" style="margin-top:8px;"></div>
+        </div>
+        <div>
+          <h3>Scheduled Departures</h3>
+          <div id="ttDeparturesList" style="margin-top:8px;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/js/planner.js"></script>
+</body>
+</html>

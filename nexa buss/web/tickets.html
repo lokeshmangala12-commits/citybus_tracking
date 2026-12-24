@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexaBus — Digital Bus Ticketing</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <nav id="navbar" class="navbar"></nav>
+
+  <main class="container">
+    <div class="grid-2">
+      <section class="card no-print">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h1>Digital Bus Ticketing</h1>
+          <span class="badge badge-demo">Demo Payment Mode</span>
+        </div>
+        <p class="muted" style="margin:6px 0 14px;">
+          Select route, source & destination, and passenger count. Simulated demo payment is used — not an actual valid BMTC ticket.
+        </p>
+
+        <form id="ticketForm">
+          <div class="form-group">
+            <label>Select Bus Route & Service</label>
+            <select id="routeSelect" required></select>
+          </div>
+          <div class="form-group">
+            <label>Source Stop</label>
+            <select id="fromStopSelect" required></select>
+          </div>
+          <div class="form-group">
+            <label>Destination Stop</label>
+            <select id="toStopSelect" required></select>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Passenger Count</label>
+              <select id="passengerCountSelect">
+                <option value="1">1 Passenger</option>
+                <option value="2">2 Passengers</option>
+                <option value="3">3 Passengers</option>
+                <option value="4">4 Passengers</option>
+                <option value="5">5 Passengers</option>
+                <option value="6">6 Passengers</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Payment Method</label>
+              <select id="paymentMethodSelect">
+                <option value="DEMO_PAYMENT">Demo Instant Pay</option>
+                <option value="SANDBOX_WALLET">Sandbox Wallet</option>
+                <option value="SANDBOX_UPI">Sandbox UPI</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Journey Date</label>
+            <input id="journeyDateInput" type="date" required />
+          </div>
+
+          <div class="card" style="background:var(--surface-alt);padding:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span>Estimated Ticket Fare:</span>
+              <strong id="farePreview" style="font-size:1.3rem;color:var(--cyan-dark);">₹--</strong>
+            </div>
+            <div class="muted" id="distancePreview" style="font-size:0.82rem;">Select stops to calculate fare</div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;">
+            Pay ₹<span id="payBtnAmount">--</span> (Demo Payment) & Generate Ticket
+          </button>
+        </form>
+      </section>
+
+      <section class="card" id="activeTicketCard">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h2>Digital Ticket</h2>
+          <span id="tktStatusBadge" class="badge badge-info">Ready</span>
+        </div>
+        <div id="activeTicketBody" style="margin-top:12px;">
+          <p class="muted">Book a ticket to generate a unique Ticket ID, scannable QR code, validity window, and printable receipt.</p>
+        </div>
+        <div id="activeTicketActions" class="no-print" style="display:none;margin-top:14px;gap:8px;flex-wrap:wrap;">
+          <button id="printTicketBtn" class="btn btn-secondary" type="button">🖨️ Print Ticket</button>
+          <a href="/scanner.html" class="btn btn-secondary">Conductor Verification Scanner →</a>
+        </div>
+      </section>
+    </div>
+
+    <section class="card no-print">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <h2>Active & Expired Tickets</h2>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-primary tkt-filter-btn" data-filter="ALL" type="button">All</button>
+          <button class="btn btn-secondary tkt-filter-btn" data-filter="ACTIVE" type="button">Active</button>
+          <button class="btn btn-secondary tkt-filter-btn" data-filter="EXPIRED" type="button">Expired / Used</button>
+        </div>
+      </div>
+      <div id="ticketHistoryTable" style="margin-top:10px;overflow-x:auto;"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/js/tickets.js"></script>
+</body>
+</html>

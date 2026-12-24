@@ -1,0 +1,68 @@
+:root {
+  --blue: #159BEF;
+  --indigo: #4263EB;
+  --purple: #5146E5;
+  --bg: #F8FAFC;
+  --card: #FFFFFF;
+  --border: #E2E8F0;
+  --text: #0F172A;
+  --muted: #64748B;
+}
+
+* { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+body { margin: 0; background: var(--bg); color: var(--text); }
+
+.topbar {
+  background: linear-gradient(135deg, var(--blue), var(--indigo), var(--purple));
+  color: #fff;
+  padding: 18px 28px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand-pin {
+  width: 44px; height: 44px; border-radius: 14px;
+  background: rgba(255,255,255,0.2); display: grid; place-items: center; font-size: 22px;
+}
+.brand h1 { margin: 0; font-size: 20px; }
+.brand p { margin: 2px 0 0; font-size: 12px; opacity: 0.9; }
+
+.auth-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+.auth-bar input {
+  padding: 9px 12px; border-radius: 10px; border: none; min-width: 190px;
+}
+
+.container { max-width: 1200px; margin: 24px auto; padding: 0 20px; display: grid; gap: 20px; }
+.status-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.forms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+}
+.label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+.section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.section-head h2 { margin: 0; font-size: 17px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 600; font-size: 12px; }
+.muted { color: var(--muted); text-align: center; }
+
+.form-card { display: grid; gap: 10px; }
+.form-card h3 { margin: 0 0 4px; font-size: 16px; }
+.form-card input {
+  padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px;
+}
+
+.btn-primary {
+  background: var(--indigo); color: #fff; border: none; padding: 10px 16px;
+  border-radius: 10px; font-weight: 600; cursor: pointer;
+}
+.btn-secondary {
+  background: #EEF2FF; color: var(--indigo); border: none; padding: 8px 14px;
+  border-radius: 10px; font-weight: 600; cursor: pointer;
+}
+.token-out { font-size: 12px; color: #059669; word-break: break-all; margin: 0; }

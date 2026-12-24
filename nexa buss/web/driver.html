@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexaBus — Driver Operations Dashboard</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <nav id="navbar" class="navbar"></nav>
+
+  <main class="container">
+    <div id="driverRoleNotice" class="card" style="display:none;border-color:var(--danger);background:var(--danger-bg);">
+      <strong>Driver Login Required:</strong> Switch to <strong>Driver (Demo)</strong> or <strong>Admin (Demo)</strong> in the top-right menu.
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;">
+      <div>
+        <h1>Driver Operations Dashboard</h1>
+        <p class="muted" id="driverHeaderSub">Loading driver assignment...</p>
+      </div>
+      <a href="/scanner.html" class="btn btn-primary">📷 Open Passenger QR Scanner</a>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <span class="muted">Assigned Bus</span>
+        <h2 id="drvBus">--</h2>
+        <p class="muted" id="drvBusReg">--</p>
+      </div>
+      <div class="card">
+        <span class="muted">Assigned Route</span>
+        <h2 id="drvRoute">--</h2>
+        <p class="muted" id="drvRouteName">--</p>
+      </div>
+      <div class="card">
+        <span class="muted">Bus Capacity & Status</span>
+        <div id="drvCapacity" style="margin-top:6px;">--</div>
+        <div id="drvStatusBadge" style="margin-top:6px;"></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>Update Service Status & Occupancy</h2>
+        <form id="driverStatusForm" style="margin-top:12px;">
+          <div class="form-group">
+            <label>Bus Service Status</label>
+            <select id="serviceStatusSelect">
+              <option value="ON_DUTY">ON DUTY (Normal Service)</option>
+              <option value="DELAYED">DELAYED</option>
+              <option value="BREAKDOWN">BREAKDOWN</option>
+              <option value="OFF_DUTY">OFF DUTY</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Current Passenger Count (Occupancy)</label>
+            <input id="occupancyInput" type="number" min="0" max="120" value="14" />
+          </div>
+          <button type="submit" class="btn btn-primary">Update Status</button>
+        </form>
+
+        <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;" />
+
+        <h2>Report Delay or Breakdown</h2>
+        <form id="driverReportForm" style="margin-top:12px;">
+          <div class="form-group">
+            <label>Report Type</label>
+            <select id="reportTypeSelect">
+              <option value="DELAY">Traffic / Route Delay</option>
+              <option value="BREAKDOWN">Mechanical Breakdown</option>
+              <option value="ROUTE_CHANGE">Temporary Route Diversion</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Severity</label>
+            <select id="reportSeveritySelect">
+              <option value="LOW">Low</option>
+              <option value="MEDIUM" selected>Medium</option>
+              <option value="HIGH">High</option>
+              <option value="CRITICAL">Critical</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Estimated Delay (minutes)</label>
+            <input id="delayMinutesInput" type="number" min="0" max="240" value="10" />
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="reportDescInput" rows="3" placeholder="Describe the delay or breakdown location..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-danger">Submit Report & Alert Passengers</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Assigned Route Stops</h2>
+        <div id="driverStopsList" style="margin-top:10px;"></div>
+
+        <h2 style="margin-top:20px;">Passenger Ticket / Pass Validation History</h2>
+        <div id="driverScansList" style="margin-top:10px;max-height:300px;overflow-y:auto;"></div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="/js/driver.js"></script>
+</body>
+</html>

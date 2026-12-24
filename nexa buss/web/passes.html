@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexaBus — Bus Pass Management</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <nav id="navbar" class="navbar"></nav>
+
+  <main class="container">
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+        <div>
+          <h1>Namma BMTC-Style Bus Pass Management</h1>
+          <p class="muted">Explore Ordinary, Express, Vajra Gold, Vayu Vajra, NICE Road, and Student passes. Demo digital passes only.</p>
+        </div>
+        <span class="badge badge-demo">Demo Pass Mode</span>
+      </div>
+      <div id="passCatalogGrid" class="grid-3" style="margin-top:14px;"></div>
+    </div>
+
+    <div class="grid-2">
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h2>Active Digital Pass</h2>
+          <span id="activePassBadge" class="badge badge-success">--</span>
+        </div>
+        <div id="activePassDetails" style="margin-top:12px;line-height:1.7;"></div>
+        <div style="margin-top:14px;display:flex;gap:8px;">
+          <button id="printPassBtn" class="btn btn-secondary" type="button">🖨️ Print Pass</button>
+          <a href="/scanner.html" class="btn btn-secondary">Verify on Scanner →</a>
+        </div>
+      </section>
+
+      <section class="card" style="text-align:center;">
+        <h2>Pass QR Code</h2>
+        <div id="activePassQr" class="qr-container" style="margin:12px auto;"></div>
+        <p id="activePassToken" class="muted" style="font-size:0.76rem;word-break:break-all;"></p>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>Pass History (Active & Expired)</h2>
+      <div class="grid-2" style="margin-top:12px;">
+        <div>
+          <h3>Active Passes</h3>
+          <div id="activePassesList" style="margin-top:8px;"></div>
+        </div>
+        <div>
+          <h3>Expired Passes</h3>
+          <div id="expiredPassesList" style="margin-top:8px;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/js/passes.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexaBus — QR Pass & Ticket Scanner</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <nav id="navbar" class="navbar"></nav>
+
+  <main class="container">
+    <div id="roleNotice" class="card" style="display:none;border-color:var(--danger);background:var(--danger-bg);">
+      <strong>Access Restricted:</strong> QR Scanner requires <strong>Driver</strong> or <strong>Admin</strong> role.
+      Switch your role in the top-right selector or sign in as a Driver/Admin.
+    </div>
+
+    <div class="grid-2">
+      <section class="card">
+        <h1>QR Code Scanner</h1>
+        <p class="muted" style="margin-bottom:12px;">
+          Real-time camera scanning for Digital Bus Passes and Tickets. Supports mobile & laptop cameras.
+        </p>
+
+        <div class="scanner-box">
+          <video id="scannerVideo" playsinline muted></video>
+          <div class="scanner-frame"></div>
+        </div>
+        <canvas id="scannerCanvas" style="display:none;"></canvas>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px;">
+          <button id="startScanBtn" class="btn btn-primary" type="button">📷 Start Scanning</button>
+          <button id="stopScanBtn" class="btn btn-secondary" type="button" disabled>⏹ Stop Scanning</button>
+        </div>
+
+        <hr style="border:none;border-top:1px solid var(--border);margin:16px 0;" />
+
+        <h3>Manual Pass / Ticket ID Backup</h3>
+        <form id="manualVerifyForm" style="display:flex;gap:8px;margin-top:8px;">
+          <input id="manualCodeInput" type="text" placeholder="Enter NB-PASS-... or NB-TKT-... or signed token" required />
+          <button type="submit" class="btn btn-primary">Verify</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Scan Result Panel</h2>
+        <div id="scanResultPanel" class="result-panel" style="margin-top:12px;">
+          <p class="muted">Point the camera at a passenger QR code or enter a Pass/Ticket ID manually.</p>
+        </div>
+
+        <h3 style="margin-top:18px;">Recent QR Scan History</h3>
+        <div id="scanHistoryList" style="margin-top:8px;max-height:320px;overflow-y:auto;"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+  <script type="module" src="/js/scanner.js"></script>
+</body>
+</html>

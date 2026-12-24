@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexaBus — Namma BMTC-Style Smart Live Bus Tracking</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <nav id="navbar" class="navbar"></nav>
+
+  <div class="track-layout">
+    <aside class="track-sidebar">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h2>Live Buses</h2>
+        <span id="dataModeBadge" class="badge badge-demo">Loading...</span>
+      </div>
+
+      <!-- Demo Simulation Controls -->
+      <div id="simControls" class="card" style="padding:10px;margin-bottom:10px;background:var(--surface-alt);">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+          <button id="simPlayPauseBtn" class="btn btn-primary" type="button" style="padding:6px 10px;font-size:0.8rem;">⏸ Pause Demo</button>
+          <div style="display:flex;align-items:center;gap:4px;">
+            <label for="simSpeedSelect" style="font-size:0.78rem;">Speed:</label>
+            <select id="simSpeedSelect" style="width:auto;padding:4px 8px;font-size:0.8rem;">
+              <option value="1">1x</option>
+              <option value="2">2x</option>
+              <option value="3">3x</option>
+              <option value="5">5x</option>
+            </select>
+          </div>
+          <button id="locateNearbyBtn" class="btn btn-secondary" type="button" style="padding:6px 10px;font-size:0.8rem;">📍 Nearby Stops</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <input id="busSearchInput" type="text" placeholder="Search bus number, route or destination..." />
+      </div>
+
+      <!-- Multi-Bus Tracked Summary -->
+      <div id="trackedBusesPanel" class="card" style="display:none;padding:10px;margin-bottom:10px;background:var(--surface-alt);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <strong style="font-size:0.85rem;">Tracked Buses (<span id="trackedCount">0</span>)</strong>
+          <button id="clearTrackedBtn" class="btn btn-secondary" type="button" style="padding:2px 8px;font-size:0.74rem;">Clear</button>
+        </div>
+        <div id="trackedBusesList" style="font-size:0.8rem;display:grid;gap:4px;"></div>
+      </div>
+
+      <!-- Selected Bus Details -->
+      <div id="selectedBusPanel" class="card" style="display:none;background:var(--surface-alt);">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong id="selRouteNumber" style="font-size:1.05rem;">--</strong>
+          <span id="selStatusBadge" class="badge badge-live">LIVE</span>
+        </div>
+        <p id="selFleetInfo" class="muted" style="margin:4px 0;font-size:0.82rem;">--</p>
+        <div id="selCapacity" style="margin:6px 0;"></div>
+        <div style="font-size:0.84rem;line-height:1.55;">
+          <div><strong>Destination:</strong> <span id="selDest">--</span></div>
+          <div><strong>Next Stop:</strong> <span id="selNextStop">--</span> (<span id="selEta">--</span>)</div>
+          <div><strong>Distance Remaining:</strong> <span id="selDist">--</span></div>
+          <div><strong>Speed & Direction:</strong> <span id="selSpeed">--</span> &bull; <span id="selDir">--</span></div>
+          <div><strong>GPS Coords:</strong> <span id="selCoords">--</span></div>
+        </div>
+        <div id="selUpcomingStops" style="margin-top:8px;font-size:0.8rem;border-top:1px solid var(--border);padding-top:6px;"></div>
+      </div>
+
+      <!-- Nearby Stops Quick Panel -->
+      <div id="nearbyStopsPanel" class="card" style="display:none;padding:10px;margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <strong style="font-size:0.88rem;">Nearby Bus Stops</strong>
+          <button id="closeNearbyBtn" class="btn btn-secondary" type="button" style="padding:2px 8px;font-size:0.74rem;">✕</button>
+        </div>
+        <div id="nearbyStopsList" style="font-size:0.82rem;display:grid;gap:6px;"></div>
+      </div>
+
+      <h3 style="font-size:0.95rem;margin-bottom:8px;">Active Fleet (<span id="busCount">0</span>)</h3>
+      <div id="busList"></div>
+    </aside>
+
+    <main style="position:relative;">
+      <div id="map"></div>
+      <!-- Floating Map Controls -->
+      <div class="no-print" style="position:absolute;top:14px;right:14px;z-index:1000;display:flex;flex-direction:column;gap:6px;">
+        <button id="mapZoomInBtn" class="btn btn-secondary" type="button" style="padding:6px 10px;" title="Zoom In">+</button>
+        <button id="mapZoomOutBtn" class="btn btn-secondary" type="button" style="padding:6px 10px;" title="Zoom Out">−</button>
+        <button id="mapLocateBtn" class="btn btn-secondary" type="button" style="padding:6px 10px;" title="Current Location">⌖</button>
+        <button id="mapShowAllBtn" class="btn btn-primary" type="button" style="padding:6px 10px;font-size:0.78rem;">All Buses</button>
+        <button id="mapShowRouteBtn" class="btn btn-secondary" type="button" style="padding:6px 10px;font-size:0.78rem;">Selected Route</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="/js/track.js"></script>
+</body>
+</html>

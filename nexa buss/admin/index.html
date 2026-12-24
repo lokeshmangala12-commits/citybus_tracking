@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexaBus Admin — Advanced Operations Control</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-pin">🚌</div>
+      <div>
+        <h1>NexaBus Advanced Admin</h1>
+        <p>Fleet, Routes, Stops, Passes, Tickets, QR Scans & Service Reports</p>
+      </div>
+    </div>
+    <div class="auth-bar">
+      <a href="/" style="color:#38bdf8;margin-right:8px;font-weight:600;">← Web Portal</a>
+      <input id="apiBaseUrl" type="text" value="" placeholder="Backend URL (blank = same origin)" />
+      <input id="adminApiKey" type="password" placeholder="X-Admin-API-Key (optional in dev)" />
+      <button id="connectBtn" class="btn-primary">Connect</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="status-grid">
+      <div class="card"><span class="label">Transit Mode</span><strong id="transitMode">--</strong></div>
+      <div class="card"><span class="label">Database / PostGIS</span><strong id="dbStatus">--</strong></div>
+      <div class="card"><span class="label">Active Buses / Routes</span><strong id="statFleet">0 / 0</strong></div>
+      <div class="card"><span class="label">Passengers / Drivers</span><strong id="statUsers">0 / 0</strong></div>
+      <div class="card"><span class="label">Active Passes / Tickets</span><strong id="statPasses">0 / 0</strong></div>
+      <div class="card"><span class="label">QR Scans / Open Reports</span><strong id="statScans">0 / 0</strong></div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Data Provider Mode</h2>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <select id="providerModeSelect">
+            <option value="DEMO">DEMO (Simulated Buses)</option>
+            <option value="BMTC_OFFICIAL">BMTC_OFFICIAL (Real-Live Feed)</option>
+            <option value="GTFS_RT">GTFS_RT (Real-Live GTFS-Realtime)</option>
+          </select>
+          <button id="switchModeBtn" class="btn-primary">Switch Mode</button>
+          <button id="refreshBtn" class="btn-secondary">Refresh All</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Live Fleet & Occupancy</h2>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Route</th><th>Fleet / Reg</th><th>Speed</th><th>Occupancy</th><th>Status</th><th>Source</th></tr>
+        </thead>
+        <tbody id="fleetTableBody">
+          <tr><td colspan="6" class="muted">Click Connect to load fleet telemetry.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="forms-grid">
+      <form id="addBusForm" class="card form-card">
+        <h3>Register Bus</h3>
+        <input name="fleetNumber" placeholder="Fleet Number (e.g. KA-01-F-1234)" required />
+        <input name="registrationNumber" placeholder="Registration (e.g. KA01FA1234)" required />
+        <input name="routeId" placeholder="Route UUID (optional)" />
+        <input name="vehicleType" placeholder="Vehicle Type" value="Vajra AC" />
+        <input name="capacity" type="number" placeholder="Capacity" value="45" />
+        <button type="submit" class="btn-primary">Add Bus</button>
+      </form>
+
+      <form id="addRouteForm" class="card form-card">
+        <h3>Create BMTC Route</h3>
+        <input name="routeNumber" placeholder="Route Number (e.g. 500-D)" required />
+        <input name="routeName" placeholder="Route Name" required />
+        <input name="originName" placeholder="Origin Stop" required />
+        <input name="destinationName" placeholder="Destination Stop" required />
+        <button type="submit" class="btn-primary">Create Route</button>
+      </form>
+
+      <form id="addStopForm" class="card form-card">
+        <h3>Add Bus Stop</h3>
+        <input name="routeId" placeholder="Route UUID" required />
+        <input name="stopCode" placeholder="Stop Code (e.g. HBL-01)" />
+        <input name="stopName" placeholder="Stop Name" required />
+        <input name="stopOrder" type="number" placeholder="Stop Order" required />
+        <input name="latitude" type="number" step="any" placeholder="Latitude (e.g. 12.9716)" required />
+        <input name="longitude" type="number" step="any" placeholder="Longitude (e.g. 77.5946)" required />
+        <button type="submit" class="btn-primary">Add Stop</button>
+      </form>
+
+      <form id="addDriverForm" class="card form-card">
+        <h3>Add Driver</h3>
+        <input name="employeeCode" placeholder="Employee Code (e.g. BMTC-DRV-5002)" required />
+        <input name="fullName" placeholder="Driver Full Name" required />
+        <input name="licenseNumber" placeholder="License Number" required />
+        <input name="email" type="email" placeholder="Driver Email" />
+        <input name="assignedBusId" placeholder="Assigned Bus UUID (optional)" />
+        <button type="submit" class="btn-primary">Register Driver</button>
+      </form>
+
+      <form id="issuePassForm" class="card form-card">
+        <h3>Issue Bus Pass</h3>
+        <input name="userId" placeholder="Passenger User UUID" required />
+        <select name="passType">
+          <option value="MONTHLY_ALL_ROUTES">MONTHLY_ALL_ROUTES</option>
+          <option value="VAJRA_AC_MONTHLY">VAJRA_AC_MONTHLY</option>
+          <option value="WEEKLY_PASS">WEEKLY_PASS</option>
+          <option value="STUDENT_PASS">STUDENT_PASS</option>
+        </select>
+        <input name="daysValid" type="number" value="30" placeholder="Days Valid" />
+        <button type="submit" class="btn-primary">Issue Pass</button>
+      </form>
+
+      <form id="addDeviceForm" class="card form-card">
+        <h3>Register GPS Device</h3>
+        <input name="deviceImei" placeholder="Device IMEI" required />
+        <input name="busId" placeholder="Bus UUID (optional)" />
+        <input name="firmwareVersion" placeholder="Firmware (e.g. v2.1.0)" />
+        <button type="submit" class="btn-primary">Register Device</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Passengers & Accounts</h2>
+      <div id="adminUsersTable" class="muted">Connect to load accounts.</div>
+    </section>
+
+    <section class="card">
+      <h2>Drivers</h2>
+      <div id="adminDriversTable" class="muted">Connect to load drivers.</div>
+    </section>
+
+    <section class="card">
+      <h2>Bus Passes & Digital Tickets</h2>
+      <div id="adminPassesTickets" class="muted">Connect to load passes and tickets.</div>
+    </section>
+
+    <section class="card">
+      <h2>QR Scan History & Service Reports</h2>
+      <div id="adminScansReports" class="muted">Connect to load QR scan logs and driver reports.</div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
